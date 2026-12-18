@@ -20,7 +20,7 @@
 .tr-card__catch{margin-top:var(--s16) !important;font:var(--type-text-jp-b);letter-spacing:var(--ls-text-jp-b)}
 .tr-card__text{margin-top:var(--s8) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp)}
 .tr-card__btns{margin-top:auto;padding-top:var(--s32);display:flex;flex-wrap:wrap;gap:var(--s16)}
-.tr-btn.is-pending{opacity:.5;cursor:default}
+
 .tr-btn--fill{background:var(--white);color:var(--blue);border-color:var(--white)}
 .tr-btn--fill img{filter:brightness(0) saturate(100%) invert(30%) sepia(90%) saturate(1500%) hue-rotate(176deg) brightness(90%)}
 
