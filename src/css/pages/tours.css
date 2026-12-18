@@ -1,0 +1,38 @@
+/* ===== /tours（今はストーリーブックのダウンロードページ。あとでTOURSハブに育てる） =====
+   地の色・見出しの組み方は /projects-list に合わせる。幅の区切り：スマホ 〜799px／タブレット 800〜1279px／PC 1280px〜 */
+.tr{background:var(--blue);color:var(--text-on-blue);overflow:hidden;padding:var(--page-top) 0 var(--s128)}
+
+/* 見出し */
+.tr-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+.tr-head__en{font:var(--type-h3-en);letter-spacing:var(--ls-h3-en)}
+.tr-head__title{margin-top:var(--s8) !important;font:var(--type-h2-jp);letter-spacing:var(--ls-h2-jp)}
+.tr-head__wave{width:80px;height:14px;margin:var(--s12) 0 var(--gap-title-lead)}
+.tr-head__lead{font:var(--type-text-jp);letter-spacing:var(--ls-text-jp)}
+
+/* カード */
+.tr-list{list-style:none;margin:var(--s96) auto 0;padding:0 64px;max-width:1280px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.tr-card{display:flex;flex-direction:column;gap:var(--s32)}
+.tr-card__cover{width:100%;height:auto;aspect-ratio:900/1274;object-fit:cover;border-radius:var(--radius-card);background:var(--white)}
+.tr-card__body{display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.tr-card__meta{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);opacity:.7}
+.tr-card__title{margin-top:var(--s8) !important;font:var(--type-h2-jp);letter-spacing:var(--ls-h2-jp);display:flex;align-items:baseline;gap:var(--s12)}
+.tr-card__ruby{font:var(--type-sm-jp);letter-spacing:.2em;opacity:.7}
+.tr-card__catch{margin-top:var(--s16) !important;font:var(--type-text-jp-b);letter-spacing:var(--ls-text-jp-b)}
+.tr-card__text{margin-top:var(--s8) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp)}
+.tr-card__btns{margin-top:auto;padding-top:var(--s32);display:flex;flex-wrap:wrap;gap:var(--s16)}
+.tr-btn.is-pending{opacity:.5;cursor:default}
+.tr-btn--fill{background:var(--white);color:var(--blue);border-color:var(--white)}
+.tr-btn--fill img{filter:brightness(0) saturate(100%) invert(30%) sepia(90%) saturate(1500%) hue-rotate(176deg) brightness(90%)}
+
+.tr-contact{margin-top:var(--s96) !important;text-align:center;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);padding:0 16px}
+@media (hover:hover){.tr-contact a:hover{opacity:.5}}
+
+@media (max-width:1279px){
+  .tr-list{padding:0 32px;gap:32px}
+}
+@media (max-width:799px){
+  .tr-list{grid-template-columns:1fr;padding:0 16px;gap:var(--s96);margin-top:var(--s64)}
+  .tr-card__cover{max-width:420px;margin:0 auto}
+  .tr-card__btns{flex-direction:column;align-items:stretch;width:100%}
+  .tr-btn{white-space:normal;text-align:center}
+}

@@ -42,7 +42,7 @@ def rebase(base):
 def main():
     if os.path.exists(DIST): shutil.rmtree(DIST)
     os.makedirs(DIST)
-    for d in ('css','js','img','svg','fonts','video'):
+    for d in ('css','js','img','svg','fonts','video','pdf'):
         if os.path.exists(os.path.join(SRC,d)): shutil.copytree(os.path.join(SRC,d), os.path.join(DIST,d))
     for f in glob.glob(os.path.join(SRC,'pages','**','*.html'), recursive=True):
         rel=os.path.relpath(f, os.path.join(SRC,'pages'))[:-5]
