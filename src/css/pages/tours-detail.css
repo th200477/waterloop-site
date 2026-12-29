@@ -1,53 +1,133 @@
-/* /tours/〇〇（ツアー詳細）。見た目は /fam-tour の部品（fam-tour.css）をそのまま使い、足りない部品だけここに足す。
-   fam-tour は独自フッターでサイト共通のヘッダー・フッターを消しているが、ツアー詳細はサイトの一部なので戻す。 */
-body:has(main.fam.td) > .site-header{display:revert}
-body:has(main.fam.td) > .site-footer{display:revert}
+/* /tours/〇〇（ツアー詳細）。ストーリーブックとタリフ（金額以外）を1ページにしたもの。
+   読み物のページなので、余白を大きく取り、ボタンは最後の相談だけ。幅の区切り：スマホ 〜799px／PC 800px〜 */
+.td{background:var(--white);color:var(--blue-dark);overflow:hidden}
+.td-serif{font-family:"Noto Serif JP",var(--font-mincho)}
 
-/* 紹介 */
-.td-intro__series{font:var(--type-text-en);letter-spacing:var(--ls-text-en);color:var(--blue)}
-.td .fam-intro__title{display:flex;align-items:baseline;justify-content:center;gap:var(--s16);flex-wrap:wrap}
-.td-intro__ruby{font:var(--type-text-en);letter-spacing:.2em;color:var(--blue)}
-.td-btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s16) var(--s32)}
-.td-link{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue-dark);text-decoration:underline;text-underline-offset:4px}
-.td-link--white{color:var(--white)}
-@media (hover:hover){.td-link:hover{opacity:.5}}
+/* 共通の見出し */
+.td-label{font:var(--type-sm-en,var(--type-sm-jp));letter-spacing:.2em;color:var(--blue);text-transform:uppercase}
+.td-label--center{text-align:center}
+.td-h2{margin-top:var(--s12) !important;font:500 32px/1.5 "Noto Serif JP",var(--font-mincho);letter-spacing:.08em;color:var(--blue-dark)}
+.td-h2--center{text-align:center}
+.td-text{font:var(--type-text-jp);letter-spacing:var(--ls-text-jp);line-height:2.1}
+.td-text--center{text-align:center}
+.td-note{margin-top:var(--s12) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);opacity:.7}
 
-/* 条件の帯 */
-.td-spec{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--green-10);border:1px solid var(--green-10);width:100%;max-width:880px;margin:var(--s16) auto 0 !important}
-.td-spec > div{background:var(--white);padding:var(--s16) var(--s24);text-align:left}
-.td-spec dt{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue)}
-.td-spec dd{margin-top:4px !important;font:var(--type-text-jp-b);letter-spacing:var(--ls-text-jp-b);color:var(--blue-dark)}
+/* 01 タイトル */
+.td-hero{height:min(72vh,720px);min-height:420px}
+.td-hero__img{width:100%;height:100%;object-fit:cover;display:block}
+.td-head{max-width:760px;margin:0 auto;padding:var(--s128) 32px var(--s96);text-align:center;display:flex;flex-direction:column;align-items:center}
+.td-head__series{font:var(--type-sm-jp);letter-spacing:.42em;color:var(--blue);padding-left:.42em}
+.td-head__title{margin-top:var(--s32) !important;font:600 88px/1.1 "Noto Serif JP",var(--font-mincho);letter-spacing:.22em;padding-left:.22em;color:var(--blue-dark)}
+.td-head__ruby{margin-top:var(--s16) !important;font:var(--type-sm-jp);letter-spacing:.5em;padding-left:.5em;color:var(--blue)}
+.td-head__catch{margin-top:var(--s64) !important;font:500 24px/1.7 "Noto Serif JP",var(--font-mincho);letter-spacing:.14em;position:relative;padding-top:var(--s64)}
+.td-head__catch::before{content:"";position:absolute;top:0;left:50%;width:1px;height:40px;background:var(--blue);opacity:.5}
+.td-head__lead{margin-top:var(--s32) !important;font:var(--type-text-jp);letter-spacing:var(--ls-text-jp);line-height:2.2}
+.td-head__tags{list-style:none;padding:0;margin:var(--s48) 0 0 !important;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s8) var(--s24)}
+.td-head__tags li{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue)}
+.td-head__tags li + li::before{content:"／";margin-right:var(--s24);opacity:.4}
 
-/* 物語 */
-.td-topic__photo{border-radius:var(--radius-card);object-fit:cover;aspect-ratio:3/2;height:auto}
-.td-issue__place{margin-top:var(--s12) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue)}
+/* 02 About */
+.td-about{background:var(--green-10)}
+.td-about__inner{max-width:1080px;margin:0 auto;padding:var(--s128) 64px}
+.td-about__cols{margin-top:var(--s48) !important;display:grid;grid-template-columns:1fr 1fr;gap:var(--s64)}
+.td-stats{margin-top:var(--s96) !important;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s32)}
+.td-stats > div{border-top:1px solid var(--blue);padding-top:var(--s16)}
+.td-stats dt{font:500 44px/1.2 "Noto Serif JP",var(--font-mincho);color:var(--blue)}
+.td-stats dt small{font-size:16px;margin-left:2px}
+.td-stats dd{margin-top:var(--s8) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);line-height:1.8}
 
-/* ねらい */
-.td-aim{background:var(--blue);color:var(--white);text-align:center;padding:var(--s96) 16px}
-.td-aim__label{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);opacity:.8}
-.td-aim__text{margin-top:var(--s16) !important;font:600 28px/1.7 "Noto Serif JP",var(--font-mincho)}
-.td-sp{display:none}
+/* 03 3つの言葉 */
+.td-words{max-width:1080px;margin:0 auto;padding:var(--s96) 64px}
+.td-words__list{list-style:none;padding:0;margin:var(--s32) 0 0 !important;display:grid;grid-template-columns:repeat(3,1fr)}
+.td-words__list li{text-align:center;padding:var(--s16) var(--s24)}
+.td-words__list li + li{border-left:1px solid rgba(0,122,170,.3)}
+.td-words__list h3{font:500 28px/1.5 "Noto Serif JP",var(--font-mincho);letter-spacing:.2em;color:var(--blue)}
+.td-words__list p{margin-top:var(--s8) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp)}
 
-/* 行程 */
-.td-note-center{text-align:center;margin-top:var(--s16) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--text-on-light)}
-.td-sched{margin-top:var(--s16) !important;display:flex;flex-direction:column;gap:var(--s8)}
-.td-sched li{display:grid;grid-template-columns:4em 1fr;gap:var(--s12);font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);line-height:1.8}
-.td-sched li span{color:var(--blue);font-weight:700}
+/* 04 スポットのカード */
+.td-spots{max-width:1280px;margin:0 auto;padding:var(--s96) 64px var(--s128)}
+.td-spot-list{list-style:none;padding:0;margin:var(--s64) 0 0 !important;display:grid;grid-template-columns:1fr 1fr;gap:var(--s96) var(--s64)}
+.td-spot{display:flex;flex-direction:column;scroll-margin-top:96px}
+.td-spot__img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-card);display:block}
+.td-spot__body{padding-top:var(--s32)}
+.td-spot__meta{display:flex;align-items:baseline;gap:var(--s16);font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue)}
+.td-spot__no{font:500 40px/1 "Noto Serif JP",var(--font-mincho);color:var(--blue)}
+.td-spot__title{margin-top:var(--s16) !important;font:500 26px/1.5 "Noto Serif JP",var(--font-mincho);letter-spacing:.1em}
+.td-spot__lead{margin-top:var(--s8) !important;font:var(--type-text-jp-b);letter-spacing:var(--ls-text-jp-b);color:var(--blue)}
+.td-spot__text{margin-top:var(--s16) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);line-height:2.1}
+.td-spot__do{margin-top:var(--s24) !important}
+.td-spot__do > div{display:grid;grid-template-columns:6em 1fr;gap:var(--s12);padding:var(--s12) 0;border-top:1px solid rgba(0,122,170,.25)}
+.td-spot__do dt{font:var(--type-sm-jp);font-weight:700;color:var(--blue)}
+.td-spot__do dd{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);line-height:1.8}
 
-/* 還元 */
-.td-return{display:flex;align-items:center;gap:var(--s48);max-width:880px;margin:0 auto;padding:var(--s96) 32px}
-.td-return__num{font:600 96px/1 "Noto Serif JP",var(--font-mincho);color:var(--blue);flex:none}
+/* 05 行程 */
+.td-plan{background:var(--green-10)}
+.td-plan__inner{max-width:1280px;margin:0 auto;padding:var(--s128) 64px}
+.td-days{margin-top:var(--s48) !important;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s48)}
+.td-day__no{font:500 28px/1.3 "Noto Serif JP",var(--font-mincho);color:var(--blue);display:flex;align-items:baseline;gap:var(--s12);padding-bottom:var(--s16);border-bottom:1px solid var(--blue)}
+.td-day__no span{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue-dark)}
+.td-day__list{list-style:none;padding:0;margin:0 !important}
+.td-day__list li{display:grid;grid-template-columns:3.6em 1fr auto;gap:var(--s12);align-items:start;padding:var(--s12) 0;border-bottom:1px solid rgba(0,122,170,.2)}
+.td-day__list time{font:var(--type-sm-jp);font-weight:700;color:var(--blue)}
+.td-day__list p{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);line-height:1.8}
+.td-day__list a{font:500 13px/1 "Noto Serif JP",var(--font-mincho);color:var(--white);background:var(--blue);border-radius:999px;padding:5px 9px;margin-top:2px}
+@media (hover:hover){.td-day__list a:hover{opacity:.6}}
+
+/* 06 概要 */
+.td-info{max-width:1080px;margin:0 auto;padding:var(--s128) 64px}
+.td-info__list{margin-top:var(--s48) !important;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s64)}
+.td-info__list > div{display:grid;grid-template-columns:7em 1fr;gap:var(--s16);padding:var(--s16) 0;border-top:1px solid rgba(0,122,170,.25)}
+.td-info__list dt{font:var(--type-sm-jp);font-weight:700;color:var(--blue)}
+.td-info__list dd{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);line-height:1.9}
+
+/* 07 還元 */
+.td-return{display:flex;align-items:center;gap:var(--s48);max-width:1080px;margin:0 auto;padding:var(--s64) 64px var(--s128)}
+.td-return__num{font:500 104px/1 "Noto Serif JP",var(--font-mincho);color:var(--blue);flex:none}
 .td-return__num span{font-size:48px}
-.td-return__title{font:var(--type-h3-jp);letter-spacing:var(--ls-h3-jp);color:var(--blue-dark)}
-.td-return__text{margin-top:var(--s12) !important;font:var(--type-text-jp);letter-spacing:var(--ls-text-jp)}
+.td-return__title{font:500 24px/1.6 "Noto Serif JP",var(--font-mincho);letter-spacing:.08em;margin-bottom:var(--s12) !important}
 
-.td .fam-cta__inner .td-btns{margin-top:var(--s24)}
+/* 08 組み合わせ */
+.td-more{background:var(--green-10);padding:var(--s128) 64px}
+.td-more .td-text{margin-top:var(--s16) !important}
+.td-more__list{list-style:none;padding:0;margin:var(--s48) auto 0 !important;max-width:1152px;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s32)}
+.td-more__list a,.td-more__list li > div{display:block;color:inherit;text-decoration:none}
+.td-more__list img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-card);display:block}
+.td-more__name{margin-top:var(--s16) !important;font:var(--type-text-en);letter-spacing:.06em;font-weight:700}
+.td-more__desc{margin-top:4px !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp)}
+@media (hover:hover){.td-more__list a:hover img{opacity:.8}}
+
+/* 09 相談 */
+.td-cta{background:var(--blue);color:var(--white);text-align:center;padding:var(--s128) 32px;display:flex;flex-direction:column;align-items:center}
+.td-cta__title{font:500 30px/1.5 "Noto Serif JP",var(--font-mincho);letter-spacing:.1em}
+.td-cta__text{margin-top:var(--s16) !important;font:var(--type-text-jp);letter-spacing:var(--ls-text-jp)}
+.td-cta__btn{margin-top:var(--s48)}
 
 @media (max-width:799px){
-  .td-spec{grid-template-columns:1fr 1fr}
-  .td-spec > div{padding:var(--s12) var(--s16)}
-  .td-aim__text{font-size:20px}
-  .td-sp{display:inline}
-  .td-return{flex-direction:column;align-items:flex-start;gap:var(--s16);padding:var(--s64) 16px}
+  .td-h2{font-size:24px}
+  .td-hero{height:56vh;min-height:320px}
+  .td-head{padding:var(--s96) 24px var(--s64)}
+  .td-head__title{font-size:64px}
+  .td-head__catch{font-size:17px;letter-spacing:.06em;margin-top:var(--s48) !important;padding-top:var(--s48)}
+  .td-head__catch::before{height:28px}
+  .td-head__lead br{display:none}
+  .td-head__tags li + li::before{display:none}
+  .td-head__tags{gap:var(--s8) var(--s16)}
+  .td-spot__do > div{grid-template-columns:5em 1fr}
+  .td-about__inner,.td-words,.td-spots,.td-plan__inner,.td-info,.td-return{padding-left:20px;padding-right:20px}
+  .td-about__inner,.td-plan__inner,.td-info{padding-top:var(--s96);padding-bottom:var(--s96)}
+  .td-about__cols{grid-template-columns:1fr;gap:var(--s24)}
+  .td-stats{grid-template-columns:1fr 1fr;gap:var(--s32) var(--s16);margin-top:var(--s64) !important}
+  .td-stats dt{font-size:34px}
+  .td-words__list{grid-template-columns:1fr}
+  .td-words__list li + li{border-left:0;border-top:1px solid rgba(0,122,170,.3)}
+  .td-spot-list{grid-template-columns:1fr;gap:var(--s64)}
+  .td-days{grid-template-columns:1fr;gap:var(--s48)}
+  .td-info__list{grid-template-columns:1fr}
+  .td-info__list > div{grid-template-columns:6em 1fr}
+  .td-return{flex-direction:column;align-items:flex-start;gap:var(--s16);padding-bottom:var(--s96)}
   .td-return__num{font-size:72px}
+  .td-more{padding:var(--s96) 20px}
+  .td-more__list{grid-template-columns:1fr;gap:var(--s32)}
+  .td-cta{padding:var(--s96) 24px}
+  .td-cta__title{font-size:22px}
 }
