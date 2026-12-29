@@ -1,0 +1,53 @@
+/* /tours/〇〇（ツアー詳細）。見た目は /fam-tour の部品（fam-tour.css）をそのまま使い、足りない部品だけここに足す。
+   fam-tour は独自フッターでサイト共通のヘッダー・フッターを消しているが、ツアー詳細はサイトの一部なので戻す。 */
+body:has(main.fam.td) > .site-header{display:revert}
+body:has(main.fam.td) > .site-footer{display:revert}
+
+/* 紹介 */
+.td-intro__series{font:var(--type-text-en);letter-spacing:var(--ls-text-en);color:var(--blue)}
+.td .fam-intro__title{display:flex;align-items:baseline;justify-content:center;gap:var(--s16);flex-wrap:wrap}
+.td-intro__ruby{font:var(--type-text-en);letter-spacing:.2em;color:var(--blue)}
+.td-btns{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--s16) var(--s32)}
+.td-link{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue-dark);text-decoration:underline;text-underline-offset:4px}
+.td-link--white{color:var(--white)}
+@media (hover:hover){.td-link:hover{opacity:.5}}
+
+/* 条件の帯 */
+.td-spec{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--green-10);border:1px solid var(--green-10);width:100%;max-width:880px;margin:var(--s16) auto 0 !important}
+.td-spec > div{background:var(--white);padding:var(--s16) var(--s24);text-align:left}
+.td-spec dt{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue)}
+.td-spec dd{margin-top:4px !important;font:var(--type-text-jp-b);letter-spacing:var(--ls-text-jp-b);color:var(--blue-dark)}
+
+/* 物語 */
+.td-topic__photo{border-radius:var(--radius-card);object-fit:cover;aspect-ratio:3/2;height:auto}
+.td-issue__place{margin-top:var(--s12) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--blue)}
+
+/* ねらい */
+.td-aim{background:var(--blue);color:var(--white);text-align:center;padding:var(--s96) 16px}
+.td-aim__label{font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);opacity:.8}
+.td-aim__text{margin-top:var(--s16) !important;font:600 28px/1.7 "Noto Serif JP",var(--font-mincho)}
+.td-sp{display:none}
+
+/* 行程 */
+.td-note-center{text-align:center;margin-top:var(--s16) !important;font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);color:var(--text-on-light)}
+.td-sched{margin-top:var(--s16) !important;display:flex;flex-direction:column;gap:var(--s8)}
+.td-sched li{display:grid;grid-template-columns:4em 1fr;gap:var(--s12);font:var(--type-sm-jp);letter-spacing:var(--ls-sm-jp);line-height:1.8}
+.td-sched li span{color:var(--blue);font-weight:700}
+
+/* 還元 */
+.td-return{display:flex;align-items:center;gap:var(--s48);max-width:880px;margin:0 auto;padding:var(--s96) 32px}
+.td-return__num{font:600 96px/1 "Noto Serif JP",var(--font-mincho);color:var(--blue);flex:none}
+.td-return__num span{font-size:48px}
+.td-return__title{font:var(--type-h3-jp);letter-spacing:var(--ls-h3-jp);color:var(--blue-dark)}
+.td-return__text{margin-top:var(--s12) !important;font:var(--type-text-jp);letter-spacing:var(--ls-text-jp)}
+
+.td .fam-cta__inner .td-btns{margin-top:var(--s24)}
+
+@media (max-width:799px){
+  .td-spec{grid-template-columns:1fr 1fr}
+  .td-spec > div{padding:var(--s12) var(--s16)}
+  .td-aim__text{font-size:20px}
+  .td-sp{display:inline}
+  .td-return{flex-direction:column;align-items:flex-start;gap:var(--s16);padding:var(--s64) 16px}
+  .td-return__num{font-size:72px}
+}
